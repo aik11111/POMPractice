@@ -5,8 +5,8 @@ class ProductDetailPage(BasePage):
     # [로케이터]
     BACK_BTN = (By.ID, "back-to-products")
     # 상세 페이지 내부의 버튼 (리스트와 ID가 다를 수 있으니 확인 필요, 여기선 동일하다고 가정)
-    REMOVE_BTN = (By.ID, "remove-sauce-labs-backpack")
-    ADD_BTN = (By.ID, "add-to-cart-sauce-labs-backpack")
+    REMOVE_BTN = (By.ID, "remove")
+    ADD_BTN = (By.ID, "add-to-cart")
 
     # [동작]
     def get_button_text(self):
