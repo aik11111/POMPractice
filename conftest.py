@@ -1,21 +1,26 @@
 import pytest
 from selenium import webdriver
 
-# [핵심 변경] scope="module" 추가
-# 이 파일(모듈)에 있는 테스트들이 끝날 때까지 브라우저를 유지합니다.
 @pytest.fixture(scope="module")
 def driver():
-    print("\n[System] 브라우저 옵션 설정 중... (팝업/경고 차단)")
+    print("\n[System] 브라우저 옵션 설정 중... (팝업/경고/비밀번호 유출 알림 차단)")
     
     options = webdriver.ChromeOptions()
     options.add_argument("--start-maximized")
     
+    # [★ 중요 추가] Chrome의 비밀번호 유출 감지 기능 자체를 비활성화 (가장 강력함)
+    options.add_argument("--disable-features=PasswordLeakDetection")
+
     prefs = {
         "credentials_enable_service": False,
         "profile.password_manager_enabled": False,
         "profile.default_content_setting_values.notifications": 2,
         "autofill.profile_enabled": False,
-        "safebrowsing.enabled": False
+        "safebrowsing.enabled": False,
+        
+        # [★ 추가] 비밀번호 유출 감지 설정 끄기 (이중 차단)
+        "profile.password_manager_leak_detection": False, 
+        "safebrowsing.enhanced": False 
     }
     options.add_experimental_option("prefs", prefs)
     

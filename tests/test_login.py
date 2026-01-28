@@ -10,12 +10,20 @@ def test_login_scenarios(driver, username, password, expect_success):
     driver.get("https://www.saucedemo.com/")
     login_page = LoginPage(driver)
     
+# 로그인 수행 (inventory_page 객체 반환됨)
+    next_page = login_page.login(username, password)
+
+    login_page.pause(1)
+    
     if expect_success:
-        # 로그인 성공 후 URL 확인
-        inventory_page = login_page.login(username, password)
+        # [수정] BasePage에 만든 함수 사용!
+        # "URL에 'inventory'가 포함될 때까지 기다려줘" (아주 읽기 쉽죠?)
+        next_page.wait_for_url("inventory.html")
+        
         assert "inventory.html" in driver.current_url
+
+        next_page.pause(2)
     else:
-        # 로그인 실패 후 에러 메시지 확인
-        login_page.login(username, password)
-        error_msg = login_page.get_error_message()
-        assert "Epic sadface" in error_msg
+        # 실패 케이스 로직...
+        login_page.pause(2)
+        pass

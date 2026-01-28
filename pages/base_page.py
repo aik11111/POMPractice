@@ -1,5 +1,6 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+import time
 
 class BasePage:
     def __init__(self, driver):
@@ -19,3 +20,10 @@ class BasePage:
 
     def get_text(self, locator):
         return self.find(locator).text
+    
+    def wait_for_url(self, url_substring):
+        self.wait.until(EC.url_contains(url_substring))
+
+    def pause(self, seconds=2):
+        print(f"   (확인 중... {seconds}초 대기)")
+        time.sleep(seconds)
